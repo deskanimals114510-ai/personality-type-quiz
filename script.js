@@ -1060,6 +1060,8 @@ const UI_TEXT = {
     hubCtaMeroiSub: 'メロい度診断(わんこ系・ツンねこ系など)',
     hubCtaMeroruTitle: 'あなたが好きになるのは何系?',
     hubCtaMeroruSub: '何系にメロる?診断(メロい度診断の姉妹診断)',
+    hubCtaNumaraseTitle: 'まわりがつい沼る、あなたの魅力は?',
+    hubCtaNumaraseSub: '沼らせ度診断(リアクション系・聞き上手系など5タイプ)',
     hubCtaMetsuTitle: '好きな人・推しの「何」にやられるタイプ?',
     hubCtaMetsuSub: '何すぎて滅?診断(ギャップ・尊いなど)',
     hubCtaFrenemyTitle: '友達へのちょっとした毒、何%?',
@@ -1182,6 +1184,8 @@ const UI_TEXT = {
     hubCtaReishouSub: 'Inner Commentary Quiz (5 observer types)',
     hubCtaKoidopaTitle: 'How fast do you fall for crushes and faves?',
     hubCtaKoidopaSub: 'Crush Spark Quiz (5 types)',
+    hubCtaNumaraseTitle: 'What makes people quietly fall for you?',
+    hubCtaNumaraseSub: 'Numarase Quiz (5 charm types)',
     hubCtaLovecharTitle: 'Sometimes blunt words hit harder than kind ones',
     hubCtaLovecharSub: 'Love Character Quiz (64 types, 8 questions)',
     siteNavAria: 'Quiz sites by Desk Animals Lab',
@@ -1337,6 +1341,15 @@ function applyLangUI() {
   const hubCtaMeroruNoteEl = document.getElementById('hub-cta-meroru-note');
   hubCtaMeroruNoteEl.textContent = t.jpOnlyNote;
   hubCtaMeroruNoteEl.style.display = t.jpOnlyNote ? '' : 'none';
+  // 沼らせ度(2026-11-30追加)。キャッシュの古いindex.htmlでも止まらないよう、要素がある時だけ書き換える
+  const hubCtaNumaraseTitleEl = document.getElementById('hub-cta-numarase-title');
+  if (hubCtaNumaraseTitleEl) {
+    hubCtaNumaraseTitleEl.textContent = t.hubCtaNumaraseTitle;
+    document.getElementById('hub-cta-numarase-sub').textContent = t.hubCtaNumaraseSub;
+    const hubCtaNumaraseNoteEl = document.getElementById('hub-cta-numarase-note');
+    hubCtaNumaraseNoteEl.textContent = t.jpOnlyNote;
+    hubCtaNumaraseNoteEl.style.display = t.jpOnlyNote ? '' : 'none';
+  }
   document.getElementById('hub-cta-metsu-title').textContent = t.hubCtaMetsuTitle;
   document.getElementById('hub-cta-metsu-sub').textContent = t.hubCtaMetsuSub;
   const hubCtaMetsuNoteEl = document.getElementById('hub-cta-metsu-note');
