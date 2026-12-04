@@ -35,7 +35,7 @@
 <link id="font-link" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" media="print">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="style.css?v=20261122">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"メロい度診断 - あなたのメロさは何系?わんこ系・ツンねこ系など12タイプで診断","description":"10問1分の無料「メロい度診断」。あなたが人をメロメロにさせる「メロさ」のタイプと、メロい度(%)を診断。わんこ系・ゆるくま系・ツンねこ系・きつね系がそれぞれ3タイプに分かれる全12タイプ、隠しレアのカワウソ系も。","url":"https://deskanimals114510-ai.github.io/personality-type-quiz/meroi.html","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"性格・恋愛・仕事タイプ診断","url":"https://deskanimals114510-ai.github.io/personality-type-quiz/"},"image":"https://deskanimals114510-ai.github.io/personality-type-quiz/og-meroi.jpg","datePublished":"2026-10-10","dateModified":"2026-11-12","publisher":{"@id":"https://deskanimals114510-ai.github.io/personality-type-quiz/#organization"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"メロい度診断 - あなたのメロさは何系?わんこ系・ツンねこ系など12タイプで診断","description":"10問1分の無料「メロい度診断」。あなたが人をメロメロにさせる「メロさ」のタイプと、メロい度(%)を診断。わんこ系・ゆるくま系・ツンねこ系・きつね系がそれぞれ3タイプに分かれる全12タイプ、隠しレアのカワウソ系も。","url":"https://deskanimals114510-ai.github.io/personality-type-quiz/meroi.html","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"性格・恋愛・仕事タイプ診断","url":"https://deskanimals114510-ai.github.io/personality-type-quiz/"},"image":"https://deskanimals114510-ai.github.io/personality-type-quiz/og-meroi.jpg","datePublished":"2026-10-10","dateModified":"2026-12-04","publisher":{"@id":"https://deskanimals114510-ai.github.io/personality-type-quiz/#organization"}}</script>
 </head>
 <body>
 <div class="bg-blobs" aria-hidden="true">
@@ -159,7 +159,14 @@
         <span class="hub-cta-text"><span class="hub-cta-title">何系にメロる?診断</span><span class="hub-cta-sub">今度は逆。あなたが好きになるのは何系?</span></span>
         <span class="hub-cta-arrow" aria-hidden="true">›</span>
       </a>
-      <a class="hub-cta next-quiz-card" href="metsu.html" data-next="metsu">
+      <!-- 2枚目は期間で切り替え(meroi.jsのisPresentSeason: 日本時間11/1〜12/25はプレゼント診断、それ以外は滅)、2026-12-04〜。
+           クリスマス前の話題に合わせて入れ替える。季節外のカードはJSで外す -->
+      <a class="hub-cta next-quiz-card" href="present.html" data-next="present" data-season="present">
+        <img class="next-quiz-thumb" src="img/types/present-takara.jpg" alt="" width="56" height="56" loading="lazy">
+        <span class="hub-cta-text"><span class="hub-cta-title">もらってうれしいプレゼント診断</span><span class="hub-cta-sub">クリスマスに何をもらったらうれしい?友達や好きな人との話のネタにも</span></span>
+        <span class="hub-cta-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="hub-cta next-quiz-card" href="metsu.html" data-next="metsu" data-season="normal">
         <img class="next-quiz-thumb" src="img/types/metsu-gap.jpg" alt="" width="56" height="56" loading="lazy">
         <span class="hub-cta-text"><span class="hub-cta-title">何すぎて滅?診断</span><span class="hub-cta-sub">推しや好きな人の「何」に一番やられるタイプ?</span></span>
         <span class="hub-cta-arrow" aria-hidden="true">›</span>
@@ -209,6 +216,6 @@
 
 </div>
 <script src="gift.js?v=20261122b"></script>
-<script src="meroi.js?v=20261122"></script>
+<script src="meroi.js?v=20261204"></script>
 </body>
 </html>

@@ -309,8 +309,17 @@ function computeMeloSub(kyori, hyogen) {
 }
 
 // Node(検証スクリプト)からも読み込めるようにエクスポート(ブラウザでは無視される)
+// ---- 「次はこれ」の季節切替(koidopa.jsと同じ期間): 日本時間の11/1〜12/25だけプレゼント診断 ----
+function isPresentSeason(now) {
+  const jst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  const m = jst.getUTCMonth() + 1;
+  const d = jst.getUTCDate();
+  return m === 11 || (m === 12 && d <= 25);
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
+    isPresentSeason,
     MELO_QUESTIONS, MELO_TYPES, MELO_COMPAT,
     computeMeloScores, computeMeloType, computeMeloPurity, computeMeloSub, MELO_SUBTYPES,
   };
@@ -594,6 +603,11 @@ if (typeof document !== 'undefined') {
         quiz_name: 'meroi', target: 'kokuyo_nenun', mode: sharedView ? 'gift' : 'self', placement: 'follow_links', transport_type: 'beacon',
       });
     });
+    // 「次はこれ」の2枚目を期間で切り替える(日本時間11/1〜12/25はプレゼント診断、それ以外は滅)。季節外のカードは外す
+    const presentSeason = isPresentSeason(new Date());
+    document.querySelectorAll('.next-quiz-card[data-season]').forEach((el) => {
+      if (el.dataset.season !== (presentSeason ? 'present' : 'normal')) el.remove();
+    });
     document.querySelectorAll('.next-quiz-card, .follow-links a[data-next]').forEach((el) => {
       el.addEventListener('click', () => {
         track('next_quiz_click', {
@@ -614,11 +628,11 @@ if (typeof document !== 'undefined') {
     // Amazonのaffiliate_clickや「次はこれ」のnext_cardとは混ぜず、それぞれ別に数える
     const emojiLink = document.getElementById('meroi-emoji-link');
     const presentLink = document.getElementById('meroi-present-link');
-    // 12月だけプレゼント診断への1行をクリスマス向けに(2026-11-05、No.62)。2026年はブラックフライデーの先行(11/27〜)から出す
+    // 12/25までプレゼント診断への1行をクリスマス向けに(2026-11-05、No.62。12/26〜31は戻す=2026-12-04)。2026年はブラックフライデーの先行(11/27〜)から出す
     // 日付はgift.jsの季節の一言と同じ日本時間で判定する
     const xmasJst = new Date(Date.now() + 9 * 60 * 60 * 1000);
     const xmasM = xmasJst.getUTCMonth() + 1;
-    if (presentLink && (xmasM === 12 || (xmasJst.getUTCFullYear() === 2026 && xmasM === 11 && xmasJst.getUTCDate() >= 27))) presentLink.textContent = '🎁 クリスマス、何あげる?「もらってうれしいプレゼント診断」 ›';
+    if (presentLink && ((xmasM === 12 && xmasJst.getUTCDate() <= 25) || (xmasJst.getUTCFullYear() === 2026 && xmasM === 11 && xmasJst.getUTCDate() >= 27))) presentLink.textContent = '🎁 クリスマス、何あげる?「もらってうれしいプレゼント診断」 ›';
     // 古いHTMLのキャッシュに新しいJSが当たっても初期化が止まらないよう、要素がある時だけ紐づける
     const emojiSelfLink = document.getElementById('meroi-emoji-self-link');
     if (emojiSelfLink) emojiSelfLink.addEventListener('click', () => {
