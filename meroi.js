@@ -227,7 +227,7 @@ const MELO_COMPAT = {
 
 // ---- おすすめ欄(Amazonアソシエイト。script.jsの仕組みを踏襲した独立実装) ----
 // JA単独ページ(LANG切り替えなし)なのでUS向けタグ分岐は持たない。
-const AFFILIATE_TAG = 'tinywonders-22';
+const AFFILIATE_TAG = 'deskquiz-22';
 
 // script.jsのaffiliateUrl()と同仕様: 価格帯フィルタ+レビュー評価順ソートを
 // URLパラメータで強制する(amazon.co.jpで動作確認済み)。
@@ -529,7 +529,7 @@ if (typeof document !== 'undefined') {
       guideEntry.hidden = !sharedView;
       if (sharedView) {
         const guideLink = document.getElementById('gift-guide-link');
-        guideLink.href = `gift/meroi.html#${result.id}`;
+        guideLink.href = `gift/meroi.html?from=meroi#${result.id}`;
         guideLink.textContent = `🎁 ${t.kei}の友達へのプレゼント、予算別にもっと見る ›`;
       }
       // 「次はこれ」欄の表示計測(next_quiz_clickの分母)。結果を出すたびに数え直す

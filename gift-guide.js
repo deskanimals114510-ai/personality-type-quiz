@@ -4,6 +4,17 @@
   const body = document.body;
   const page = body.dataset.guide || 'hub';
 
+  // 入口(?from=top/meroi/present/type)。GA4のlink_typeに入れて、どこから来た人が押したかを分ける。
+  // ハブ(gift/)から各ページへ進んでも消えないよう、タブの間だけsessionStorageに持つ。知らない値はother、無ければnone
+  const FROM_OK = ['top', 'meroi', 'present', 'type'];
+  const rawFrom = (new URLSearchParams(location.search).get('from') || '').toLowerCase();
+  let from = rawFrom ? (FROM_OK.includes(rawFrom) ? rawFrom : 'other') : '';
+  try {
+    if (from) sessionStorage.setItem('gift_from', from);
+    else from = sessionStorage.getItem('gift_from') || '';
+  } catch (e) { /* 保存できない環境では引き継がない */ }
+  from = from || 'none';
+
   function track(name, params) {
     if (typeof window.gtag === 'function') window.gtag('event', name, params);
   }
@@ -22,6 +33,7 @@
         placement: a.dataset.affPlacement,
         mode: 'gift',
         item_name: a.dataset.affItem,
+        link_type: from,
       });
     });
   });
@@ -34,6 +46,7 @@
         result_type: el.dataset.affType || page,
         placement: el.dataset.placement,
         mode: 'gift',
+        link_type: from,
       });
     });
   });
@@ -42,7 +55,7 @@
   document.querySelectorAll('[data-next]').forEach((a) => {
     a.addEventListener('click', () => {
       // 同じタブで遷移するので beacon で送る
-      track('next_quiz_click', { quiz_name: 'gift_guide', target: a.dataset.next, placement: 'guide', transport_type: 'beacon' });
+      track('next_quiz_click', { quiz_name: 'gift_guide', target: a.dataset.next, placement: 'guide', link_type: from, transport_type: 'beacon' });
     });
   });
 })();

@@ -161,7 +161,7 @@ const AKUMA_LUCKY_ITEMS = {
 
 // ---- ラッキーアイテム(Amazonアソシエイト。script.jsの仕組みを踏襲した独立実装) ----
 // JA単独ページ(LANG切り替えなし)なのでUS向けタグ分岐は持たない。
-const AFFILIATE_TAG = 'tinywonders-22';
+const AFFILIATE_TAG = 'deskquiz-22';
 
 // script.jsのaffiliateUrl()と同仕様: ¥1,000〜3,000の価格帯フィルタ+レビュー評価順ソートを
 // URLパラメータで強制する(amazon.co.jpで動作確認済み)。

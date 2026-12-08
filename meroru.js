@@ -151,7 +151,7 @@ const MERORU_GIFT_REASON = {
 // 「あなたがメロる系統」を、どの系統の人がメロらせやすいか(=あなたは何系?→メロい度診断へ)
 const MERORU_MELTER = { wanko: 'gap', anshin: 'wanko', gap: 'anshin', mystery: 'rare', rare: 'mystery' };
 
-const AFFILIATE_TAG = 'tinywonders-22';
+const AFFILIATE_TAG = 'deskquiz-22';
 
 // meroi.jsと同じ価格帯(band 1=〜¥1,500・2=¥1,500〜3,000)+レビュー評価順の検索URL(2026-10-28、メロい度の10/18新版に同期)
 const MELO_BANDS = {

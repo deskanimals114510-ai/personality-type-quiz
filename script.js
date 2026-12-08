@@ -778,10 +778,10 @@ const LUCKY_ICON_MAP = {
 };
 
 // アフィリエイトタグ未設定の間は通常の商品検索リンクとして機能する
-// AFFILIATE_TAG: Amazonアソシエイト(日本, amazon.co.jp用)。取得済み(2026-08-10)
+// AFFILIATE_TAG: Amazonアソシエイト(日本, amazon.co.jp用)。取得済み(2026-08-10)。2026-12-08から診断サイト専用のトラッキングID deskquiz-22(11/22作成、元はTiny Wondersと共有のtinywonders-22)
 // AFFILIATE_TAG_EN: Amazon Associates(US, amazon.com用)。国ごとに別プログラムのため、
 // 日本のタグはamazon.comには使えない。US版を取得したらここに設定してください
-const AFFILIATE_TAG = 'tinywonders-22';
+const AFFILIATE_TAG = 'deskquiz-22';
 const AFFILIATE_TAG_EN = ''; // 例: 'yourtag-20'
 
 // カテゴリ×五行属性でラッキーアイテムを分ける(同じ属性が複数カテゴリで重なっても被らないように)

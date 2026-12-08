@@ -322,7 +322,7 @@ const PRESENT_RELATIONS = [
 
 // ===== ここまでpresent_content.jsの写し。ここから下はpresent.js独自 =====
 
-const AFFILIATE_TAG = 'tinywonders-22';
+const AFFILIATE_TAG = 'deskquiz-22';
 
 // 帯ごとのAmazon検索URL。p_36は「円×100」で指定する(下限0円は1円=100として扱う)。並び順パラメータは付けない
 function presentAffiliateUrl(keyword, min, max) {

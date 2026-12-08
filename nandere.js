@@ -133,9 +133,9 @@ const NANDERE_COMPAT = {
 };
 
 // ---- ラッキーアイテム(Amazonアソシエイト。script.jsの仕組みを踏襲した独立実装) ----
-// AFFILIATE_TAG: script.jsと同じ'tinywonders-22'(取得済みJAタグ)を流用。何デレ診断は
+// AFFILIATE_TAG: script.jsと同じ'deskquiz-22'(診断サイト専用のトラッキングID)を流用。何デレ診断は
 // JA単独ページ(LANG切り替えなし)なのでUS向けタグ分岐は持たない。
-const AFFILIATE_TAG = 'tinywonders-22';
+const AFFILIATE_TAG = 'deskquiz-22';
 
 // script.jsのaffiliateUrl()と同仕様: ¥1,000〜3,000の価格帯フィルタ+レビュー評価順ソートを
 // URLパラメータで強制する(amazon.co.jpで動作確認済み)。
