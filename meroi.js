@@ -542,6 +542,13 @@ if (typeof document !== 'undefined') {
       return `${location.origin}${location.pathname}?d=${result.kyori}&h=${result.hyogen}`;
     }
 
+    // X・LINEに貼るURLは系統別のOGPページ(s/meroi-<系統>.html)。開くと本体の結果画面へ移る(2026-12-18〜)。
+    // どこから来たかはutmで分ける(移る時に参照元がs/のページになるため)
+    function shareLandingUrl(result, src) {
+      const dir = location.pathname.replace(/[^/]*$/, '');
+      return `${location.origin}${dir}s/meroi-${result.id}.html?d=${result.kyori}&h=${result.hyogen}&utm_source=${src}&utm_medium=social&utm_campaign=meroi_share`;
+    }
+
     let copyTimer = null;
     function copyResultUrl() {
       if (!lastResult || !navigator.clipboard) return;
@@ -569,7 +576,7 @@ if (typeof document !== 'undefined') {
     function shareResultX() {
       if (!lastResult) return;
       const text = shareText(lastResult);
-      const url = encodeURIComponent(resultUrl(lastResult));
+      const url = encodeURIComponent(shareLandingUrl(lastResult, 'x_share'));
       const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${url}`;
       track('share', { method: 'x', quiz_name: 'meroi', content_type: 'meroi', item_id: lastResult.id, sub_type: subTypeParam(lastResult) });
       window.open(shareUrl, '_blank', 'noopener,noreferrer');
@@ -578,7 +585,7 @@ if (typeof document !== 'undefined') {
     function shareResultLine() {
       if (!lastResult) return;
       const text = shareText(lastResult);
-      const url = encodeURIComponent(resultUrl(lastResult));
+      const url = encodeURIComponent(shareLandingUrl(lastResult, 'line_share'));
       const shareUrl = `https://social-plugins.line.me/lineit/share?url=${url}&text=${encodeURIComponent(text)}`;
       track('share', { method: 'line', quiz_name: 'meroi', content_type: 'meroi', item_id: lastResult.id, sub_type: subTypeParam(lastResult) });
       window.open(shareUrl, '_blank', 'noopener,noreferrer');
