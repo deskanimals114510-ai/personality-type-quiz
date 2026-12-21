@@ -542,7 +542,7 @@ if (typeof document !== 'undefined') {
       return `${location.origin}${location.pathname}?d=${result.kyori}&h=${result.hyogen}`;
     }
 
-    // X・LINEに貼るURLは系統別のOGPページ(s/meroi-<系統>.html)。開くと本体の結果画面へ移る(2026-12-18〜)。
+    // X・LINE・URLコピーで渡すURLは系統別のOGPページ(s/meroi-<系統>.html)。開くと本体の結果画面へ移る(2026-12-18〜)。
     // どこから来たかはutmで分ける(移る時に参照元がs/のページになるため)
     function shareLandingUrl(result, src) {
       const dir = location.pathname.replace(/[^/]*$/, '');
@@ -553,7 +553,7 @@ if (typeof document !== 'undefined') {
     function copyResultUrl() {
       if (!lastResult || !navigator.clipboard) return;
       const btn = document.getElementById('btn-copy-url');
-      navigator.clipboard.writeText(resultUrl(lastResult)).then(() => {
+      navigator.clipboard.writeText(shareLandingUrl(lastResult, 'copy_share')).then(() => {
         track('copy_url', { quiz_name: 'meroi', result_type: lastResult.id, sub_type: subTypeParam(lastResult) });
         btn.textContent = 'コピーしました!';
         clearTimeout(copyTimer);
