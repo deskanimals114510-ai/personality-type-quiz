@@ -81,11 +81,11 @@
   <url><loc>https://deskanimals114510-ai.github.io/personality-type-quiz/types/istj.html</loc><lastmod>2026-08-15</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://deskanimals114510-ai.github.io/personality-type-quiz/types/isfj.html</loc><lastmod>2026-10-16</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://deskanimals114510-ai.github.io/personality-type-quiz/types/infj.html</loc><lastmod>2026-10-16</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://deskanimals114510-ai.github.io/personality-type-quiz/types/intj.html</loc><lastmod>2026-08-15</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://deskanimals114510-ai.github.io/personality-type-quiz/types/istp.html</loc><lastmod>2026-08-15</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://deskanimals114510-ai.github.io/personality-type-quiz/types/isfp.html</loc><lastmod>2026-08-15</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://deskanimals114510-ai.github.io/personality-type-quiz/types/intj.html</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://deskanimals114510-ai.github.io/personality-type-quiz/types/istp.html</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://deskanimals114510-ai.github.io/personality-type-quiz/types/isfp.html</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://deskanimals114510-ai.github.io/personality-type-quiz/types/infp.html</loc><lastmod>2026-10-16</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://deskanimals114510-ai.github.io/personality-type-quiz/types/intp.html</loc><lastmod>2026-08-15</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://deskanimals114510-ai.github.io/personality-type-quiz/types/intp.html</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://deskanimals114510-ai.github.io/personality-type-quiz/types/estp.html</loc><lastmod>2026-08-15</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://deskanimals114510-ai.github.io/personality-type-quiz/types/esfp.html</loc><lastmod>2026-08-15</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://deskanimals114510-ai.github.io/personality-type-quiz/types/enfp.html</loc><lastmod>2026-10-16</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
@@ -112,7 +112,7 @@
   <url><loc>https://deskanimals114510-ai.github.io/personality-type-quiz/types/en/entj.html</loc><lastmod>2026-09-05</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url>
     <loc>https://deskanimals114510-ai.github.io/personality-type-quiz/gift/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://deskanimals114510-ai.github.io/personality-type-quiz/gift/infp.html</loc>
@@ -133,5 +133,21 @@
   <url>
     <loc>https://deskanimals114510-ai.github.io/personality-type-quiz/gift/meroi.html</loc>
     <lastmod>2026-10-17</lastmod>
+  </url>
+  <url>
+    <loc>https://deskanimals114510-ai.github.io/personality-type-quiz/gift/intj.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://deskanimals114510-ai.github.io/personality-type-quiz/gift/intp.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://deskanimals114510-ai.github.io/personality-type-quiz/gift/istp.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://deskanimals114510-ai.github.io/personality-type-quiz/gift/isfp.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>
