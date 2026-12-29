@@ -222,7 +222,7 @@ const MELO_COMPAT = {
   anshin:  { partner: 'gap',     percent: 93, note: '普段クールなツンねこ系は、安心できる場所でしか全開になりません。あなたの隣でだけ緩む顔を、周りは見たことがない。「この人の前だけ」を独占できるのは、ゆるくま系の特権です。' },
   gap:     { partner: 'wanko',   percent: 95, note: 'あなたがたまに見せる全開モードに、わんこ系はまっすぐ反応します。クールな顔の裏を知った瞬間、尻尾の振り方が変わる。相手の素直さに、落差がいちばん効く組み合わせです。' },
   mystery: { partner: 'rare',    percent: 96, note: 'どの系統も出せるカワウソ系は、読めない人に出会うと本気で興味を持ちます。全方位にメロい相手が、唯一「わからない」と感じるのがあなた。謎が謎を呼ぶ、見応えのある組み合わせ。' },
-  rare:    { partner: 'mystery', percent: 96, note: 'どの系統も出せるあなたは、余韻を残すきつね系を唯一読み切れる相手になれます。全部を見せない人が、あなたの前だけ言葉を足してしまう。謎を解く側に立てる、珍しい組み合わせです。' },
+  rare:    { partner: 'mystery', percent: 96, note: 'どの系統も出せるあなたでも、きつね系だけは読み切れない。だから気になって、つい目で追ってしまう。相手もあなたの前だけ言葉が増える、珍しい組み合わせです。' },
 };
 
 // ---- おすすめ欄(Amazonアソシエイト。script.jsの仕組みを踏襲した独立実装) ----
@@ -411,6 +411,8 @@ if (typeof document !== 'undefined') {
       });
       const first = chatOptions.querySelector('.option-btn');
       if (first) first.focus({ preventScroll: true });
+      // 選択肢が出ると会話欄が縮むので、もう一度下まで送って質問文を見せる(2026-12-30)
+      chatLog.scrollTop = chatLog.scrollHeight;
     }
 
     function selectOption(q, opt) {

@@ -308,6 +308,10 @@ if (typeof document !== 'undefined') {
         btn.addEventListener('click', () => selectOption(q, opt));
         chatOptions.appendChild(btn);
       });
+      const first = chatOptions.querySelector('.option-btn');
+      if (first) first.focus({ preventScroll: true });
+      // 選択肢が出ると会話欄が縮むので、もう一度下まで送って質問文を見せる(2026-12-30)
+      chatLog.scrollTop = chatLog.scrollHeight;
     }
 
     function selectOption(q, opt) {

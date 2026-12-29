@@ -1039,7 +1039,7 @@ const UI_TEXT = {
     cardPreviewHint: '画像を長押し(スマホ)または右クリックで保存できます',
     cardPreviewHintLink: '保存ボタンはこちら 👇',
     footerDisclaimer: '本診断はエンタメ目的のオリジナルコンテンツで、MBTI(Myers-Briggs Type Indicator)の考え方を参考にした独自基準の診断です。The Myers & Briggs Foundation等の公式機関とは提携しておらず、挿絵はAI画像生成です。科学的な心理診断や実際の心理検査に代わるものではありません。',
-    footerPrivacy: '本診断は名前・生年月日等の個人情報の入力を求めません。回答内容はすべてお使いの端末内で処理され、サーバーへの送信・保存は一切行いません。なお、アクセス解析(Googleアナリティクス)は行っており、閲覧したページの情報が計測されます。計測にはCookieを使用します。商品リンクのリンク先(Amazon)などの第三者がCookieを設定・取得する場合があります。また、Google Fontsの読み込み時にお使いのIPアドレスがGoogleに送信されます。',
+    footerPrivacy: '本診断は名前・生年月日等の個人情報の入力を求めません。回答の内容そのものは送信しません(シェア用URLには結果を表す数字が入り、アクセス解析で記録されることがあります)。なお、アクセス解析(Googleアナリティクス)は行っており、閲覧したページの情報が計測されます。計測にはCookieを使用します。商品リンクのリンク先(Amazon)などの第三者がCookieを設定・取得する場合があります。診断結果のタイプや数字などの利用状況も匿名で計測しています。また、Google Fontsの読み込み時にお使いのIPアドレスがGoogleに送信されます。',
     footerAffiliate: '🔖 本ページの「PR」表示のある商品リンクにはアフィリエイト(広告)リンクを含みます。リンク経由の購入により、当サイトが紹介料を得る場合があります。Amazonのアソシエイトとして、Desk Animals Labは適格販売により収入を得ています。',
     transparencyTitle: '🔍 この診断が、他のMBTI診断と違うところ',
     transparencyBody: '多くの性格診断は「1つのタイプ」を性格・恋愛・仕事すべてに当てはめます。この診断は30問を性格10問・恋愛10問・仕事10問に分け、3つのブロックをそれぞれ独立して判定します。だから性格はINFPでも恋愛はESFJ、仕事はENTJ——ということが普通に起こります。「本当の自分」は一つじゃない、という前提で作りました。',
@@ -1152,7 +1152,7 @@ const UI_TEXT = {
     cardPreviewHint: 'Long-press (mobile) or right-click the image to save it',
     cardPreviewHintLink: 'Save it via the button below 👇',
     footerDisclaimer: 'This is an original entertainment quiz inspired by MBTI (Myers-Briggs Type Indicator) concepts, using our own independent criteria. It is not affiliated with or endorsed by The Myers & Briggs Foundation or any official body. Illustrations are AI-generated, and this is not a substitute for a scientific psychological assessment.',
-    footerPrivacy: "This quiz never asks for your name, birth date, or other personal information. Your answers are processed entirely on your own device and are never sent to or stored on a server. We do use Google Analytics for traffic measurement, which records information about the pages you view. It uses cookies for this measurement. Loading Google Fonts also sends your IP address to Google.",
+    footerPrivacy: "This quiz never asks for your name, birth date, or other personal information. Your answers themselves are not sent (share URLs contain your calculated result, which may be recorded by our analytics). We use Google Analytics, which records information about the pages you view and anonymous usage such as your result type and scores. It uses cookies for this measurement. Loading Google Fonts also sends your IP address to Google.",
     // 英語版は米国アソシエイトのタグ(AFFILIATE_TAG_EN)を取得するまでAmazonリンク自体を出さないので、開示文も出さない
     footerAffiliate: AFFILIATE_TAG_EN ? '🔖 The "Lucky Item" links on this page are affiliate (ad) links. We may earn a commission on purchases made through these links. As an Amazon Associate, Desk Animals Lab earns from qualifying purchases.' : '',
     transparencyTitle: "🔍 What makes this different from other MBTI quizzes",
@@ -1525,6 +1525,8 @@ function renderOptions(q) {
   // 毎回Tabで最初からたどり直す必要がないようにする
   const firstOption = chatOptions.querySelector('.option-btn');
   if (firstOption) firstOption.focus({ preventScroll: false });
+  // 選択肢が出ると会話欄が縮むので、もう一度下まで送って質問文を見せる(2026-12-30)
+  chatLog.scrollTop = chatLog.scrollHeight;
 }
 
 function selectOption(q, opt) {
@@ -1702,7 +1704,7 @@ function renderGuessQuestion() {
 }
 function finishGuessQuiz() {
   const guessedCode = AXIS_ORDER.map((a) => guessAnswers[a]).join('');
-  trackEvent('guess_quiz_complete', { guessed: guessedCode, target: guessTargetCode, correct: guessedCode === guessTargetCode });
+  trackEvent('guess_quiz_complete', { target: guessTargetCode, correct: guessedCode === guessTargetCode });
   renderGuessReveal(guessedCode, guessTargetCode);
   showScreen('guessReveal');
 }
@@ -1893,7 +1895,8 @@ function cardApplyPastelWash(ctx, x, y, w, h) {
 // 指定フォントサイズでmaxWidthに収まるよう、単語(英語)または文字(日本語など)単位で行分割する。
 function cardWrapAtSize(ctx, text, maxWidth, weight, family, size) {
   ctx.font = `${weight} ${size}px ${family}`;
-  const hasSpaces = /\s/.test(text);
+  // 日本語の文に空白が混ざっていても1文字ずつ折り返す(空白だけで区切ると右端で切れる、2026-12-30)
+  const hasSpaces = /\s/.test(text) && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(text);
   const units = hasSpaces ? text.split(' ') : text.split('');
   const sep = hasSpaces ? ' ' : '';
   const lines = [];
