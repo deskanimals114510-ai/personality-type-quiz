@@ -1139,7 +1139,7 @@ const UI_TEXT = {
     mbtiElementLine: (type, element) => `MBTI: ${type} · Element: ${element}`,
     catLine: (catName, mapName) => `${catName} — ${mapName} Edition`,
     rarityLine: (pct) => `✨ Roughly ${pct}% of people (reference stat)`,
-    shareText: (p, l, w) => `I just took a Personality / Love / Career type test!\nPersonality: ${p} / Love: ${l} / Career: ${w}\nTry yours →\n(For entertainment purposes only)\n#PersonalityTest #MBTI`,
+    shareText: (p) => `I just took a Personality / Love / Career type test!\nI'm "${p}"\nTry yours →\n(For entertainment purposes only)\n#PersonalityTest #MBTI`,
     lineBtn: 'Share on LINE',
     copyUrlBtn: 'Copy Result URL 🔗',
     copiedLabel: 'Copied ✓',
@@ -1461,6 +1461,8 @@ function showScreen(name) {
 function startQuiz() {
   // シェア結果(?r=)や予想画面から診断を始めた場合も、自分の結果として表示・計測する
   isSharedView = false;
+  // 友達の結果(?r=)・予想(?guess=)のアドレスを残さない(再読み込みやURLのコピーで友達の結果に戻るため)
+  if (/[?&](r|guess)=/.test(location.search)) history.replaceState(null, '', location.pathname + (LANG === 'en' ? '?lang=en' : ''));
   // 開始ボタン・もう一度診断・予想→自分も診断のどの経路でも1回数える(ボタン側の送信は廃止して二重計上を防ぐ)
   trackEvent('quiz_start', { quiz_name: 'mbti' });
   currentIndex = 0;
@@ -1468,6 +1470,16 @@ function startQuiz() {
   chatLog.innerHTML = '';
   showScreen('chat');
   askNext();
+}
+
+// 途中で言語を切り替えた時、まだ答えていない今の質問と選択肢も切り替える
+function refreshCurrentQuestion() {
+  refreshBlockLabel();
+  if (!chatOptions.children.length) return; // 次の質問が出る前なら、出る時に新しい言語になる
+  const q = getQuestions()[currentIndex];
+  const bubbles = chatLog.querySelectorAll('.bubble.ai');
+  bubbles[bubbles.length - 1].innerHTML = q.text;
+  renderOptions(q);
 }
 
 // 現在の設問のブロックラベル(性格編/恋愛編/仕事編)を表示中の言語で描き直す。
@@ -2728,8 +2740,8 @@ document.getElementById('btn-guess-start').addEventListener('click', startGuessQ
 document.getElementById('btn-guess-take-quiz').addEventListener('click', () => { trackEvent('guess_reveal_take_quiz'); startQuiz(); });
 document.getElementById('btn-lang-ja').addEventListener('click', () => setLang('ja'));
 document.getElementById('btn-lang-en').addEventListener('click', () => setLang('en'));
-document.getElementById('btn-lang-ja-chat').addEventListener('click', () => { setLang('ja'); refreshBlockLabel(); });
-document.getElementById('btn-lang-en-chat').addEventListener('click', () => { setLang('en'); refreshBlockLabel(); });
+document.getElementById('btn-lang-ja-chat').addEventListener('click', () => { setLang('ja'); refreshCurrentQuestion(); });
+document.getElementById('btn-lang-en-chat').addEventListener('click', () => { setLang('en'); refreshCurrentQuestion(); });
 
 // URLの?lang=en/jaを見て表示言語を決める(?r=結果コードの有無に関わらず適用)。
 // 以前は?r=とセットの時しか読んでいなかったため、EN向けSNS投稿等から?lang=en単独で
