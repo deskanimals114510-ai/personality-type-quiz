@@ -1450,3 +1450,21 @@ body {
 .meroi-emoji-gift { margin: 4px 0 0; }
 .meroi-emoji-self { margin: 0 0 18px; }
 .meroi-emoji-self .nowrap { white-space: nowrap; }
+
+/* 背の低い画面(スマホの横向き・小さい窓)で、質問の欄がつぶれて読めなくなるのを防ぐ(2026-12-30) */
+@media (max-height: 580px) {
+  .chat-header { padding: 8px 14px 6px; }
+  .chat-header-top { margin-bottom: 4px; }
+  .block-label { padding: 1px 10px; }
+  .progress-text { margin-top: 2px; line-height: 1.3; }
+  .chat-log { padding: 8px 12px 4px; gap: 8px; }
+  .avatar { display: none; }
+  .bubble { max-width: 94%; padding: 8px 13px; line-height: 1.5; }
+  .chat-options { padding: 6px 12px 10px; gap: 6px; }
+  .option-btn { min-height: 44px; padding: 7px 12px; gap: 10px; }
+  .option-text { line-height: 1.3; }
+}
+@media (max-height: 420px) and (min-width: 560px) {
+  #app:has(#screen-chat.active) { max-width: 760px; }
+  .chat-options { display: grid; grid-template-columns: 1fr 1fr; }
+}

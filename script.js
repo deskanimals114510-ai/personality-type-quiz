@@ -2354,6 +2354,7 @@ async function shareResult() {
     } catch (e) {
       // ユーザーによる共有シートのキャンセル、または非対応環境。下のフォールバックへ続ける。
       if (e && e.name === 'AbortError') { trackEvent('share_cancelled', { method: 'native_image', quiz_name: 'mbti', mode: isSharedView ? 'gift' : 'self' }); return; }
+      if (e && e.name === 'InvalidStateError') return; // 連打の2回目(共有シートはもう開いている)。Xを重ねて開かない
       console.error('ネイティブ共有に失敗しました、テキストシェアにフォールバックします', e);
     }
   }
@@ -2568,7 +2569,9 @@ function drawLoveCharCardStory(ctx, img, cat) {
   });
   y += rarityFit.lines.length * rarityStep + 24;
 
-  const blurbFit = cardFitTextMultiline(ctx, cat.blurb, maxTextWidth, '500', "'Zen Maru Gothic', sans-serif", 30, 20, 7);
+  let blurbFit = cardFitTextMultiline(ctx, cat.blurb, maxTextWidth, '500', "'Zen Maru Gothic', sans-serif", 30, 20, 7);
+  // 7行で切れる長い説明だけ、字は小さいまま9行まで使う(2026-12-30)
+  if (blurbFit.lines[6] && blurbFit.lines[6].endsWith('…')) blurbFit = cardFitTextMultiline(ctx, cat.blurb, maxTextWidth, '500', "'Zen Maru Gothic', sans-serif", 20, 20, 9);
   ctx.fillStyle = CARD_PAL.text;
   ctx.font = `500 ${blurbFit.size}px 'Zen Maru Gothic', sans-serif`;
   const blurbStep = blurbFit.size * 1.48;
